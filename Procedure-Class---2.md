@@ -37,29 +37,63 @@ var procedure = new Procedure(*object*);
 ### Métodos
 + `.add(func [, args])`: añade al procedimiento una función y si es necesario los argumentos con los que la función será llamada.
 + `.queue([handler])`: se empaquetan todas las funciones añadidas a *procedure*, cuando se ejecute `.launch()` se ejecutarán todas estas funciones de forma **secuencial y ordenada**. 
-+ `.race([handler])`: se empaquetan todas las funciones añadidas a *procedure*, cuando se ejecute `.launch()`, se ejecutarán todas estas funciones de forma concurrente.
++ `.race([handler])`: se empaquetan todas las funciones añadidas a *procedure*, cuando se ejecute `.launch()`, se ejecutarán todas estas funciones de forma concurrente, y por lo tanto sin orden.
 
+Al **callback del método .launch()** llegarán errores si los hay, y será llamado cuando finalicen todas y cada una de las funciones que se han añadido.
 
 
 ## Empaquetar funciones
 
-Las funciones añadidas al procedimiento se pueden empaquetar y no ejecutar, de forma que podemos tener: 
-+ paquete 1 con X funciones a ser ejecutadas de forma secuencial.
-+ paquete 2
+Las funciones añadidas al procedimiento se pueden empaquetar. Al empaquetar varias funciones especificamos cómo se ejecutarán: si de forma síncrona, mediante `.queue()`, o asíncrona mediante `.race()`. Todos los paquetes serán ejecutados de forma secuencial cuando se ejecute el método `.launch()`.
 
 
+```javascript
+var procedure = new Procedure();
 
+procedure
+.add(func1, args1)
+.add(func2, args2)
+.add(func3, args3)
+.queue()
+
+.add(func4, args4)
+.add(func5, args5)
+.add(func6, args6)
+.race()
+
+.launch(function(error){
+  if(error){
+    console.log("One Error:",error);
+  } else {
+    console.log("All finished");
+  }
+});
+```
+
+## Uso de procedure en bucles
+Gracias a la clase Procedure podemos realizar algo impensable en JS:
+
+```javascript
+var procedure = new Procedure();
+
+for(var i=0;i<10;i++){
+  procedure.add(func,"args["+i+"]");
+}
+
+.launch(function(error){
+  if(error){
+    console.log("One Error:",error);
+  } else {
+    console.log("All finished");
+  }
+});
+```
 
 
 ## Ejemplos
 
 
-
-[Código del ejemplo en JSfiddle](http://jsfiddle.net/lilxelo/3r2tu0dr/)
-
-
-**Ejemplo 2**
------
+###Ejemplo 1
 
 ```javascript
 
@@ -102,16 +136,19 @@ procedure
 
 
 ```
+[Código del ejemlo en JSfiddle](http://jsfiddle.net/lilxelo/g7pr441z/)
 
-**Ejemplo 3**
+###Ejemplo 2
 En este ejemplo vemos como la Clase Procedure permite hacer uso de bucles para añadir el par *func*,*args* mediante el método `.add()`.
 En este ejemplo se añaden 10 funciones y se empaquetan para ser ejecutadas en paralelo mediante el método `.race()`. Posteriormente se le añaden otras 10 funciones más y se empaquetan para ser ejecutadas en serie mediante `.queue()`. 
+
 Se añaden otras 3 funciones más, pero no se empaquetan.
 
 Finalmente mediante `.launch()`, se ejecuta el primer paquete programado, luego el segundo, y por último las tres funciones añadidas.
 
------
+
 ```javascript
+
 
 // Add repetitive jobs - Race version
 for(var i=0;i<10;i++){ // <- Add repetitive jobs whith variable arguments.
@@ -156,7 +193,7 @@ procedure
 
 [Código del ejemplo en JSfiddle](http://jsfiddle.net/lilxelo/8vvw3duh/)
 
-**Ejemplo 4**
+###Ejemplo 3
 En este ejemplo vemos que ocurre si hay errores en la ejecución de alguna función. 
 ----
 ```javascript
@@ -194,9 +231,5 @@ procedure
 ```
 
 [Código del ejemplo en JSfiddle](http://jsfiddle.net/lilxelo/Lshs5mco/)
-
-
-## Ejemplos
-[Código de ejemplo en JSfiddle](http://jsfiddle.net/lilxelo/3r2tu0dr/)
 
 
