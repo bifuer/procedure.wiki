@@ -23,7 +23,7 @@ procedure
 .launch();
 ```
 
-Se instancia la clase en *procedure* y mediante `.add()` se le añade el par *función*, *argumentos* al procedimiento. Con `.launch()` se lanza el procedimiento y se comienzan a ejecutar las funciones sin asincronía, es decir, cuando finalice func1, se ejecutará func2, y así hasta que finalice la cola de funciones añadidas al procedimiento.
+Se instancia la clase en *procedure* y mediante `.add(*función*, *argumentos*)` se le añade la función a ejecutar junto con los parámetros con los que será llamada. `.launch()` lanza el procedimiento, y se comienzan a ejecutar las funciones sin asincronía, es decir, cuando finalice func1, se ejecutará func2, y así hasta que finalice la cola de funciones añadidas al procedimiento.
 
 Si ocurre algún error en la ejecución de alguna de las funciones, se manda el error a .launch().
 
@@ -71,7 +71,7 @@ procedure
 ```
 
 ## Uso de procedure en bucles
-Gracias a la clase Procedure podemos realizar algo impensable en JS:
+Gracias a la clase Procedure podemos realizar algo impensable en JS, meter un o varias funciones en un bucle y que se ejecuten de forma secuencial.
 
 ```javascript
 var procedure = new Procedure();
@@ -94,6 +94,7 @@ for(var i=0;i<10;i++){
 
 
 ###Ejemplo 1
+Ejemplo funcional de cómo se añaden 5 funciones pasándole diferentes parámetros. Cada función sumará 1 al contador general *counter*.
 
 ```javascript
 
@@ -195,7 +196,7 @@ procedure
 
 ###Ejemplo 3
 En este ejemplo vemos que ocurre si hay errores en la ejecución de alguna función. 
-----
+
 ```javascript
 var Myhand = function(name){
   var job = this;
@@ -232,4 +233,6 @@ procedure
 
 [Código del ejemplo en JSfiddle](http://jsfiddle.net/lilxelo/Lshs5mco/)
 
+#Licencia 
+MIT
 
