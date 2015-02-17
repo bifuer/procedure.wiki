@@ -1,6 +1,9 @@
 # Procedure Class
 *Simple JS async development, What promise?*
-> La idea es evitar el infierno de callbacks en JS. La problemática a resolver es la existencia de funciones que se deben ejecutar de forma **secuencial, ordenada** y por lo tanto **sin asincronismo** en JS. 
+> La idea es evitar el infierno de callbacks en JS. 
+
+> La librería soluciona la problemática de encontrarnos en la situación en la que tenemos diversas llamadas a funciones asíncronas, y éstas se necesitan resolver de forma secuencial o por conjuntos, y que cuando finalice la última función en ejecutarse, podamos tener control sobre los resultados. Cada función, para devolver la información de su finalización y datos adicionales, debe realizar como última instrucción `this.done()`. 
+ 
 
 > Con Procedure se declara un Procedimiento, entendiendo un procedimiento como un conjunto de trámites que hay que realizar de forma secuencial y ordenada para completarlo. Una vez estén todos añadidos mediante `.add()`, ejecutamos el procedimiento con `.launch()` y se ejecutarán todas las funciones de forma secuencial, es decir, sin asincronismos.
 
