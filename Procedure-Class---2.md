@@ -10,7 +10,7 @@ require('procedure');
 
 ##Forma básica de crear un procedimiento
 
-Este procedimiento ejecuta secuencialmente a cada función *func*, llamando a cada función con los parámetros declarados en *args*.
+Este procedimiento ejecuta secuencialmente a cada función *func*, llamando a cada función con los parámetros declarados en *args*. **Importante**, cada función debe tener como última línea `this.done()`;
 ```javascript
 var procedure = new Procedure();
 
