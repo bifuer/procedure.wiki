@@ -1,8 +1,6 @@
 # Procedure Class
 *Simple JS async development, What promise?*
-> La idea es evitar el infierno de callbacks en JS. 
-
-> La librería soluciona la problemática de encontrarnos en la situación en la que tenemos diversas llamadas a funciones asíncronas, y éstas se necesitan resolver de forma secuencial o por conjuntos, y que cuando finalice la última función en ejecutarse, podamos tener control sobre los resultados. Cada función, para devolver la información de su finalización y datos adicionales, debe realizar como última instrucción `this.done()`. 
+> La librería soluciona la problemática de tener diversas llamadas a funciones asíncronas, y éstas se necesitan resolver de forma secuencial o por conjuntos, y que cuando finalice la última función en ejecutarse, podamos tener control sobre los resultados. Cada función, para devolver la información de su finalización y datos adicionales, debe realizar como última instrucción `this.done()`.
  
 
 > Con Procedure se declara un Procedimiento, entendiendo un procedimiento como un conjunto de trámites que hay que realizar de forma secuencial y ordenada para completarlo. Una vez estén todos añadidos mediante `.add()`, ejecutamos el procedimiento con `.launch()` y se ejecutarán todas las funciones de forma secuencial, es decir, sin asincronismos.
@@ -15,7 +13,7 @@ require('procedure');
 
 Este procedimiento ejecuta secuencialmente a cada función *func*, llamando a cada función con los parámetros declarados en *args*. **Importante**, cada función debe tener como última línea `this.done()`;
 ```javascript
-var procedure = new Procedure();
+var procedure = new Procedure({});
 
 procedure
 .add(func1, args1)
@@ -35,7 +33,7 @@ Si ocurre algún error en la ejecución de alguna de las funciones, se manda el 
 ```javascript
 var procedure = new Procedure(*object*); 
 ```
-+ *object*: objeto con parámetros. Estos parámetros estarán disponibles para todas las funciones añadidas al procedimiento.
++ *object*: objeto de compartirán todos los jobs. this.data; Estos parámetros estarán disponibles para todas las funciones añadidas al procedimiento.
 
 ### Métodos
 + `.add(func [, args])`: añade al procedimiento una función y si es necesario los argumentos con los que la función será llamada.
