@@ -71,7 +71,7 @@ procedure
 });
 ```
 
-## Uso de procedure en bucles
+## Añadir trabajos repetitivos
 Gracias a la clase Procedure podemos realizar algo impensable en JS, meter un o varias funciones en un bucle y que se ejecuten de forma secuencial.
 
 ```javascript
